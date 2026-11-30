@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<meta name="robots" content="noindex, nofollow">
+<title>Jürgen: getting into Orbit (a guide for Maria)</title>
+<style>
+:root{--ground:#171717;--surface:#1E1E1E;--deep:#262626;--accent:#A96437;--accent2:#C98455;--text:#F2F2F2;--soft:#C4C4C4;--muted:#8A8A8A;--line:#2E2E2E;--ok:#7FBF8E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--soft);font:300 clamp(17px,1rem + 0.2vw,19px)/1.7 Poppins,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{max-width:660px;margin:0 auto}
+h1{color:var(--text);font-weight:600;font-size:clamp(24px,1.3rem + 1.4vw,34px);line-height:1.2;margin:8px 0 6px}
+h2{color:var(--text);font-weight:500;font-size:clamp(18px,1rem + 0.6vw,22px);margin:34px 0 10px}
+p{margin:8px 0}
+.kicker{color:var(--muted);font-size:16px;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.you{border-left:3px solid var(--accent)}
+.you b{color:var(--text)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--deep);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:16px}
+ol.steps>li strong{color:var(--text);font-weight:500;display:block;margin-bottom:2px}
+.j{display:inline-block;background:var(--deep);border:1px solid var(--line);color:var(--accent2);border-radius:999px;padding:1px 10px;font-size:16px;margin:4px 0 2px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px}
+code{background:var(--deep);border-radius:6px;padding:1px 6px;color:var(--text);word-break:break-word}
+pre{background:#101010;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;color:var(--text);margin:8px 0;white-space:pre}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--text);font-weight:500;background:var(--surface)}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+.ok{color:var(--ok)}
+.muted{color:var(--muted);font-size:16px}
+a{color:var(--accent2)}
+footer{margin-top:36px;color:var(--muted);font-size:16px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:390px){ol.steps>li{padding-left:48px}ol.steps>li::before{left:10px}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Jürgen Production House · Orbit access</p>
+<h1>Jürgen: getting into Orbit</h1>
+<p>A setup guide for Maria to do on Jürgen's Mac, start to finish. About 10 minutes.</p>
+
+<div class="card you">
+<p><b>Jürgen, this is all you do:</b></p>
+<ul>
+<li>Give this page to Maria and say: <b>"Maria, set me up for Orbit using this page."</b></li>
+<li>When a sign-in page opens, sign in with <b>your own</b> Google or GitHub.</li>
+<li>When your Mac asks to allow Tailscale or a VPN, click <b>Allow</b>.</li>
+</ul>
+<p class="muted">Brandon sends you 2 private links in a separate message: a Tailscale invite and your Orbit link. Keep both private.</p>
+</div>
+
+<h2>What this does</h2>
+<p>Tailscale is a free private network. With it, Jürgen's Mac can open Orbit. Brandon shares <b>one</b> machine with Jürgen, the Orbit server, and nothing else.</p>
+<p>Inside Orbit, Jürgen has his own login. He sees the Aurian Haus and Jürgen Production House areas. Each person's personal, private and money pages stay hidden from the other.</p>
+
+<h2>Steps for Maria</h2>
+<ol class="steps">
+<li><strong>Check what is already installed</strong>
+Run <code>ls /Applications | grep -i tailscale</code>. If Tailscale is already there, skip to step 3.
+Do not install two copies. The website copy and the App Store copy clash, and then it will not connect.</li>
+
+<li><strong>Install Tailscale (use the website copy)</strong>
+If Homebrew is installed:
+<pre>brew install --cask tailscale-app</pre>
+If not, download the macOS app from <a href="https://tailscale.com/download/mac">tailscale.com/download/mac</a>. Choose the standalone download and drag it into Applications.
+Use the Mac App Store copy only if the website copy will not install.</li>
+
+<li><strong>Open it and let the Mac allow it</strong>
+<pre>open -a Tailscale</pre>
+<span class="j">Jürgen</span> When macOS asks to allow a system extension or a VPN setup, click Allow. If macOS sends you to System Settings, turn Tailscale on there. Your Mac password may be needed.</li>
+
+<li><strong>Sign in with Jürgen's own account</strong>
+Click the Tailscale icon in the menu bar, then <b>Log in</b>. A browser page opens.
+<span class="j">Jürgen</span> Sign in with your own Google or GitHub. Never use Brandon's account. This makes Jürgen's own private network, and he is its owner.
+Check the menu bar icon says <b>Connected</b>.</li>
+
+<li><strong>Accept Brandon's invite</strong>
+Open the Tailscale invite link from Brandon's message. Use the same browser that is signed in to Jürgen's Tailscale, then click <b>Accept</b>.
+Each invite link works once. If it says used or expired, ask Brandon for a new one.</li>
+
+<li><strong>Check the shared machine is there</strong>
+<pre>/Applications/Tailscale.app/Contents/MacOS/Tailscale status</pre>
+You should see one extra machine with Brandon's account name next to it. That is the Orbit server.
+<span class="ok">✓</span> Do not post the output anywhere. It has private addresses in it.</li>
+
+<li><strong>Open Orbit</strong>
+Open the Orbit link from Brandon's message in Safari or Chrome. Type the <b>full</b> address exactly, including the end part. Short names do not work for shared machines.
+You should see the Orbit sign-in screen.</li>
+
+<li><strong>Set up Jürgen's Orbit login</strong>
+Open the Orbit setup link from Brandon's message.
+<span class="j">Jürgen</span> Pick your own password. Nobody else will know it, including Brandon and Maria.
+The setup link runs out on <b>Sunday 6 December</b>. After that, Brandon makes a new one.</li>
+
+<li><strong>Look around and report back</strong>
+Jürgen should see the Aurian Haus and Jürgen Production House planets, their chats and the video board. Some buttons show a lock. That is on purpose.
+Maria: tell Camella in the Aurian Haus group, in the <b>Maria x Camella</b> thread if it exists, otherwise in General: <i>"Jürgen is in Orbit"</i>, or say which step broke. Send words only. No screenshots of addresses.</li>
+</ol>
+
+<h2>If something goes wrong</h2>
+<div class="tbl"><table>
+<tr><th>What you see</th><th>Fix</th></tr>
+<tr><td>Orbit will not load or times out</td><td>The Tailscale icon must say Connected. Use the full Orbit address from Brandon's message. In Jürgen's Tailscale admin page, open DNS and make sure MagicDNS is on. Then quit and reopen the browser.</td></tr>
+<tr><td>The shared machine is missing from the status list</td><td>The invite was not accepted, or was accepted on a different account. Open the invite again while signed in as Jürgen.</td></tr>
+<tr><td>"You need to be an admin to accept"</td><td>Jürgen is signed in to someone else's network. Sign out, then sign in to his own.</td></tr>
+<tr><td>Invite says used or expired</td><td>Ask Brandon for a fresh invite. Unused invites last 30 days.</td></tr>
+<tr><td>Tailscale will not turn on</td><td>Two copies might be installed, or another VPN is on. Keep one copy, turn the other VPN off and restart the Mac.</td></tr>
+<tr><td>Orbit shows "Locked 🔒" on some pages</td><td>That is normal. They are Brandon's own pages.</td></tr>
+<tr><td>Setup link says it ran out</td><td>Ask Brandon for a new Orbit setup link.</td></tr>
+<tr><td>Something worked yesterday and not today</td><td>Brandon may have moved Orbit to a new server. He sends a new invite. Accept it the same way (step 5).</td></tr>
+</table></div>
+
+<h2>Rules for Maria</h2>
+<ul>
+<li>Never copy, post or save Brandon's invite link, the Orbit address, passwords or any address from the status list.</li>
+<li>Jürgen does the sign-ins himself. Never sign in for him and never store his password.</li>
+<li>Only do what this page says. If something on the Mac looks different, stop and ask Jürgen.</li>
+</ul>
+
+<footer>
+Made by Camella for Brandon and Jürgen · 30 November 2026.<br>
+Tailscale facts checked 30 Nov 2026: <a href="https://tailscale.com/kb/1065/macos-variants">three ways to run Tailscale on macOS</a> · <a href="https://formulae.brew.sh/cask/tailscale-app">Homebrew tailscale-app</a> · <a href="https://tailscale.com/docs/features/sharing">sharing machines</a> · <a href="https://tailscale.com/docs/features/magicdns">MagicDNS</a>.
+</footer>
+</main>
+</body>
+</html>
